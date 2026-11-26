@@ -1,8 +1,26 @@
 format:
   pdf:
+    pdf-engine: xelatex
+    geometry:
+      - margin=.75in
+      - letterpaper
     include-in-header:
       text: |
+        \pagenumbering{gobble}
         \usepackage{amsmath}
+        \usepackage{titlesec}
+
+        \titleformat{\section}
+          {\normalfont\Large\bfseries}
+          {}
+          {}
+          {}
+
+        \titleformat{\subsection}
+          {\normalfont\large\bfseries}
+          {}
+          {}
+          {}
         
         \usepackage{mdframed}
         \newmdenv[
@@ -18,11 +36,7 @@ format:
         \fancypagestyle{startHeader} {
           \fancyhead[C]{ }
         }
-
-    pdf-engine: xelatex
-    geometry:
-      - margin=1in
-
+        
 filters:
   - filter.lua
 

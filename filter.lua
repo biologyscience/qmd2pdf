@@ -78,8 +78,49 @@ function Div(el)
 
     return result
   end
-  
-  return el
+
+  if el.classes:includes("belowline") then
+      local content = pandoc.write(
+        pandoc.Pandoc(el.content),
+        "latex"
+      )
+
+      local latex =
+        "\\noindent\n" ..
+        -- "\\hspace{0.25em}\n" ..
+        content ..
+        "\\vspace{-1em}\n" ..
+        "\\par\\noindent\\rule{\\linewidth}{1pt}\n" ..
+        "\\vspace{-1.5em}\n"
+
+      return pandoc.RawBlock("latex", latex)
+  end
+
+  if el.classes:includes("rightalign") then
+  return {
+      pandoc.RawBlock("latex", "\\begin{flushright}"),
+      el,
+      pandoc.RawBlock("latex", "\\end{flushright}")
+  }
+  end
+
+  if el.classes:includes("indent") then
+    local indent = el.attributes["indent"] or "1em"
+
+    local content = pandoc.write(
+      pandoc.Pandoc(el.content),
+      "latex"
+    )
+
+    local latex =
+      "\\begin{adjustwidth}{" .. indent .. "}{0pt}\n" ..
+      content .. "\n" ..
+      "\\end{adjustwidth}"
+
+    return pandoc.RawBlock("latex", latex)
+  end
+
+    return el
 end
 
 function Table(tbl)
