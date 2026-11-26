@@ -46,6 +46,8 @@ preview tab to stop it.
 Use **Save PDF As...** in the preview toolbar to save the latest rendered PDF
 to a location selected in the native save dialog.
 
+---
+
 Each preview gets a temporary isolated copy of the Quarto project. qmd2pdf
 copies saved QMD changes and project configuration changes into that copy,
 then runs `quarto render <file.qmd>` there. Generated files stay in the
